@@ -146,8 +146,10 @@ conference_presentations:
 
 teaching_experience:
   - institution: "University of Southern Denmark"
-    location: "Esbjerg, DK"
+    location: "Odense and Esbjerg, DK"
     roles:
+      - title: "Lecturer, Introduction to Health Data (Introduktion til Sundhedsdata), MSc Health Economics course"
+        date: "Fall 2026"
       - title: "Lecturer, examiner, and course administrator, Global Health Policy graduate course"
         date: "Spring 2024"
       - title: "MSc thesis supervision, MSc Data Science, 4 students"
