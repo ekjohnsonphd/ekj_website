@@ -1,11 +1,12 @@
 /*-- scss:defaults --*/
 // Bootstrap variables only. All other styling is in site.css.
-$body-bg: #ffffff;
-$body-color: #1c211e;
-$link-color: #1b4332;
-$navbar-bg: #ffffff;
-$navbar-fg: #1c211e;
-$navbar-hl: #1b4332;
-$footer-bg: #ffffff;
-$footer-fg: #5d665f;
+// Palette: Grand Budapest Hotel (wesanderson GrandBudapest1/2), muted for text use.
+$body-bg: #fcf4f5;
+$body-color: #2b1716;
+$link-color: #5b1a18;
+$navbar-bg: #fcf4f5;
+$navbar-fg: #2b1716;
+$navbar-hl: #5b1a18;
+$footer-bg: #fcf4f5;
+$footer-fg: #7a5856;
 $font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
