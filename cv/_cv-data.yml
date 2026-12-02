@@ -148,20 +148,13 @@ teaching_experience:
   - institution: "University of Southern Denmark"
     location: "Odense and Esbjerg, DK"
     roles:
-      - title: "Lecturer, Introduction to Health Data (Introduktion til Sundhedsdata), MSc Health Economics course"
+      - title: "Introduction to Health Data (Introduktion til Sundhedsdata), MSc Health Economics course"
         date: "Fall 2026"
       - title: "Lecturer, examiner, and course administrator, Global Health Policy graduate course"
         date: "Spring 2024"
       - title: "MSc thesis supervision, MSc Data Science, 4 students"
         date: "Spring 2024, 2025"
 
-  - institution: "Rice University"
-    location: "Houston, TX"
-    roles:
-      - title: "Teaching assistant, Global Health Technology undergraduate course"
-        date: "Spring 2017"
-      - title: "Teaching assistant, Probability and Statistics undergraduate course"
-        date: "Fall 2016"
 
 other_experience:
   - organization: "Epic Systems Corporation"
