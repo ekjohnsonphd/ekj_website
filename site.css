@@ -15,16 +15,17 @@
   src: url("_assets/fonts/SourceSans3-Semibold.otf.woff2") format("woff2"); }
 
 :root {
-  --ink: #2e3440;
-  --muted: #4c566a;
-  --rule: #d8dee9;
-  --paper: #f4f6f9;
-  --wash: #e5e9f0;
-  --accent: #4a6d96;
-  --accent-soft: #2e3440;
-  --band: #88c0d0;
-  --bar: #2e3440;
-  --on-accent: #eceff4;
+  --ink: #262b33;          /* dark grey: text */
+  --muted: #5d6672;
+  --rule: #dfe3e8;
+  --paper: #f3f5f7;        /* light grey: page */
+  --wash: #ffffff;         /* cards */
+  --accent: #2f6690;       /* links on light backgrounds */
+  --accent-soft: #1d4566;
+  --dark: #2b3038;         /* dark grey: navbar and home intro */
+  --on-dark: #e9edf1;
+  --on-dark-muted: #aeb7c2;
+  --light-blue: #9cc5e6;   /* accents on dark backgrounds */
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --page: 62rem;
@@ -34,6 +35,7 @@
 html { font-size: 17px; }
 
 body {
+  overflow-x: clip;
   font-family: var(--serif);
   color: var(--ink);
   background: var(--paper);
@@ -64,8 +66,8 @@ h2 {
   font-size: 1.45rem;
   line-height: 1.25;
   margin: 4rem 0 1.25rem;
-  padding-top: 1.1rem;
-  border-top: 3px solid var(--band);
+  padding-top: 0;
+  border-top: 0;
   border-bottom: 0;
 }
 
@@ -78,19 +80,19 @@ h3 { font-size: 1.05rem; margin: 2rem 0 0.75rem; }
 /* ---------- Navbar and footer ---------- */
 
 .navbar {
-  background: var(--bar) !important;
-  border-bottom: 4px solid var(--band);
+  background: var(--dark) !important;
+  border-bottom: 0;
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
   font-family: var(--sans);
 }
 .navbar > .container-fluid { max-width: var(--page); padding: 0 1.5rem; }
-.navbar-brand, .navbar-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--on-accent) !important; }
-.navbar .nav-link { font-size: 0.95rem; color: var(--on-accent) !important; padding: 0.25rem 0 !important; margin-left: 1.75rem; border-bottom: 1px solid transparent; }
-.navbar .nav-link:hover { border-bottom-color: var(--on-accent); }
-.navbar .nav-link.active { border-bottom-color: var(--band); color: var(--band) !important; }
+.navbar-brand, .navbar-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--on-dark) !important; }
+.navbar .nav-link { font-size: 0.95rem; padding: 0.25rem 0 !important; margin-left: 1.75rem; border-bottom: 1px solid transparent; color: var(--on-dark) !important; }
+.navbar .nav-link:hover { border-bottom-color: var(--on-dark); }
+.navbar .nav-link.active { border-bottom-color: var(--light-blue); color: var(--light-blue) !important; }
 .navbar-toggler { border: 0; padding: 0.25rem; }
-.navbar-toggler:focus { box-shadow: none; outline: 2px solid var(--band); }
+.navbar-toggler:focus { box-shadow: none; outline: 2px solid var(--light-blue); }
 @media (max-width: 767.98px) {
   .navbar .nav-link { margin-left: 0; padding: 0.5rem 0 !important; display: inline-block; }
 }
@@ -116,10 +118,17 @@ h3 { font-size: 1.05rem; margin: 2rem 0 0.75rem; }
 /* ---------- Home: introduction ---------- */
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 3.5rem; align-items: start; }
+/* Dark full-width band behind the intro; the pseudo-element bleeds to the viewport edges. */
+.hero { position: relative; isolation: isolate; color: var(--on-dark); padding-bottom: 3rem; }
+.hero::before { content: ""; position: absolute; z-index: -1; top: -3.5rem; bottom: 0;
+  left: 50%; width: 100vw; transform: translateX(-50%); background: var(--dark); }
+.hero h1, .hero .lead, .hero-text > p { color: var(--on-dark); }
+.hero a, .hero-links a { color: var(--light-blue); }
+.hero a:hover, .hero-links a:hover { color: #fff; }
 .hero h1 { font-size: 3rem; margin-bottom: 0.75rem; }
-.hero-role { display: block; font-family: var(--sans); font-size: 0.95rem; line-height: 1.5; color: var(--muted); margin-bottom: 2rem; }
-.hero-role a { color: var(--muted); }
-.hero-role a:hover { color: var(--accent); }
+.hero-role { display: block; font-family: var(--sans); font-size: 0.95rem; line-height: 1.5; color: var(--on-dark-muted); margin-bottom: 2rem; }
+.hero-role a { color: var(--light-blue); }
+.hero-role a:hover { color: #fff; }
 .hero .lead { font-size: 1.45rem; line-height: 1.4; font-weight: 400; margin-bottom: 1.25rem; }
 .hero .lead p { margin: 0; max-width: 34rem; }
 .hero-text > p { max-width: 36rem; }
@@ -137,17 +146,19 @@ h3 { font-size: 1.05rem; margin: 2rem 0 0.75rem; }
 
 /* ---------- Home: research areas ---------- */
 
-.area-list { border-bottom: 1px solid var(--rule); }
+.area-list { display: grid; gap: 0.75rem; }
 .area-row {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+  grid-template-columns: 14rem minmax(0, 1fr) 12rem;
   gap: 0.25rem 2rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--rule);
+  padding: 1.2rem 1.4rem;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   text-decoration: none;
   color: var(--ink);
 }
-.area-row:first-child { border-top: 0; padding-top: 0.25rem; }
+.area-row:hover { border-color: var(--light-blue); }
 .area-title { font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
 .area-summary { line-height: 1.5; }
 .area-meta { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); line-height: 1.45; padding-top: 0.2rem; }
@@ -186,7 +197,7 @@ h3 { font-size: 1.05rem; margin: 2rem 0 0.75rem; }
   cursor: pointer;
 }
 .pub-filter:hover { border-color: var(--ink); }
-.pub-filter.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pub-filter.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
 .pub-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 h2.pub-section { margin-top: 3rem; }
@@ -291,6 +302,8 @@ ul.cv-pubs li { padding-left: 0; }
 @media print {
   .navbar, .nav-footer, .button { display: none !important; }
   body { background: #fff; }
+  .hero::before { display: none; }
+  .hero, .hero h1, .hero .lead, .hero-text > p, .hero-role, .hero-role a, .hero-links a { color: #000 !important; }
   #quarto-content { padding: 0; max-width: none; }
 }
 
