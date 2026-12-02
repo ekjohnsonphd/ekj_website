@@ -22,6 +22,8 @@
   --wash: #f6e4e8;
   --accent: #5b1a18;
   --accent-soft: #b5532a;
+  --pink: #e6a0c4;
+  --on-accent: #fcf4f5;
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --page: 62rem;
@@ -62,7 +64,7 @@ h2 {
   line-height: 1.25;
   margin: 4rem 0 1.25rem;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--ink);
+  border-top: 3px solid var(--accent);
   border-bottom: 0;
 }
 
@@ -75,18 +77,19 @@ h3 { font-size: 1.05rem; margin: 2rem 0 0.75rem; }
 /* ---------- Navbar and footer ---------- */
 
 .navbar {
-  border-bottom: 1px solid var(--rule);
+  background: var(--accent) !important;
+  border-bottom: 4px solid var(--pink);
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
   font-family: var(--sans);
 }
 .navbar > .container-fluid { max-width: var(--page); padding: 0 1.5rem; }
-.navbar-brand, .navbar-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink) !important; }
-.navbar .nav-link { font-size: 0.95rem; color: var(--ink) !important; padding: 0.25rem 0 !important; margin-left: 1.75rem; border-bottom: 1px solid transparent; }
-.navbar .nav-link:hover { border-bottom-color: var(--ink); }
-.navbar .nav-link.active { border-bottom-color: var(--accent); color: var(--accent) !important; }
+.navbar-brand, .navbar-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--on-accent) !important; }
+.navbar .nav-link { font-size: 0.95rem; color: var(--on-accent) !important; padding: 0.25rem 0 !important; margin-left: 1.75rem; border-bottom: 1px solid transparent; }
+.navbar .nav-link:hover { border-bottom-color: var(--on-accent); }
+.navbar .nav-link.active { border-bottom-color: var(--pink); color: var(--pink) !important; }
 .navbar-toggler { border: 0; padding: 0.25rem; }
-.navbar-toggler:focus { box-shadow: none; outline: 2px solid var(--accent); }
+.navbar-toggler:focus { box-shadow: none; outline: 2px solid var(--pink); }
 @media (max-width: 767.98px) {
   .navbar .nav-link { margin-left: 0; padding: 0.5rem 0 !important; display: inline-block; }
 }
