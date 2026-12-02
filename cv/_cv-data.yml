@@ -97,36 +97,52 @@ research_experience:
         details:
           - "Estimated incidence and prevalence of disease through Bayesian mixed effects modeling for 85 diseases and injuries using hospital administrative data from over 30 countries. Modeled outputs are a key input to Global Burden of Disease morbidity modeling."
 
-# Invited talks. Leave date empty until it is known; the site then shows the
-# entry without a date.
+# Talks and conference presentations.
+# date: "YYYY-MM-DD" or "YYYY-MM"; leave empty if unknown (no date is shown).
+# Dates after the build date are shown as forthcoming automatically.
 invited_talks:
-  - title: "Using AI for quantitative research"
+  - title: "Agentic AI for Quantitative Research: Practical Guidance on Deliberate Use"
     venues:
-      - host: "Yale University"
-        date: ""
-        status: "Upcoming"
+      - host: "Public Health Data Science and Data Equity, Yale School of Public Health"
+        location: "New Haven, US"
+        date: "2026-12-03"
       - host: "Aarhus University"
+        location: "Aarhus, DK"
         date: ""
 
 conference_presentations:
   - authors: "Johnson EK, Parikh H, Ettman C, Ge G, Sopina L, Chang AY"
-    title: "Lasting Income Costs of Illness: a Danish Register Study of Mental and Physical Disorders."
+    title: "Lasting Income Costs of Illness: a Danish Register Study of Mental and Physical Disorders"
     venues:
-      - "Årsmøde i Dansk Selskabe i Sundhedsøkonomi, Odense DK. September 2025. Oral presentation."
-      - "European Health Economics PhD Conference, Brussels BE. September 2025. Oral presentation."
-      - "Nordic Health Economics Study Group, Oslo NO. August 2025. Oral presentation."
-      - "International Health Economics Association Congress, Bali ID. July 2025. Oral presentation."
+      - event: "Dansk Selskab for Sundhedsøkonomi Annual Meeting"
+        location: "Odense, DK"
+        date: "2025-09"
+      - event: "European Health Economics PhD Conference"
+        location: "Brussels, BE"
+        date: "2025-09"
+      - event: "Nordic Health Economics Study Group"
+        location: "Oslo, NO"
+        date: "2025-08"
+      - event: "International Health Economics Association Congress"
+        location: "Bali, ID"
+        date: "2025-07"
 
   - authors: "Johnson EK, Parikh H, Sopina L, Olsen KR, Chang AY"
-    title: "Economic Burden of Breast Cancer in Denmark: Longitudinal Estimates and Heterogeneous Effects."
+    title: "Economic Burden of Breast Cancer in Denmark: Longitudinal Estimates and Heterogeneous Effects"
     venues:
-      - "International Health Economics Association Congress, Bali ID. July 2025. Oral presentation."
-      - "Nordic Epidemiology Conference, Copenhagen DK. May 2025. Oral presentation."
+      - event: "International Health Economics Association Congress"
+        location: "Bali, ID"
+        date: "2025-07"
+      - event: "Nordic Epidemiology Conference"
+        location: "Copenhagen, DK"
+        date: "2025-05"
 
   - authors: "Johnson EK, Wojtesta M, Crosby SW, Duber HC, Jun E, Lescinsky H, Nguyen P, Sahu M, Thomson A, Tsakalos G, Weil MS, Haakenstad A, Mokdad A, Murray CJL, Dieleman JL"
-    title: "Variation in US State Health Spending Grows and Is Associated with Income, Health System Capacity, Insurance Coverage and Market Concentration."
+    title: "Variation in US State Health Spending Grows and Is Associated with Income, Health System Capacity, Insurance Coverage and Market Concentration"
     venues:
-      - "American Society of Health Economists Conference, Austin US. June 2022. Oral presentation."
+      - event: "American Society of Health Economists Conference"
+        location: "Austin, US"
+        date: "2022-06"
 
 teaching_experience:
   - institution: "University of Southern Denmark"

@@ -1,7 +1,7 @@
 ---
-pagetitle: "Talks and teaching"
+pagetitle: "Presentations and teaching"
 ---
 
-# Talks and teaching
+# Presentations and teaching
 
 {{< include _generated/talks.md >}}

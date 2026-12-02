@@ -13,6 +13,7 @@ Usage:
 """
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -667,40 +668,83 @@ def generate_includes(cv, research, groups):
     print(f"Generated includes in {GENERATED_DIR}/")
 
 
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+
+def talk_date(value):
+    """'YYYY-MM' or 'YYYY-MM-DD' -> ('Month YYYY', is_forthcoming). Empty -> ('', False)."""
+    value = str(value or "").strip()
+    if not value:
+        return "", False
+    parts = [int(x) for x in value.split("-")]
+    year, month = parts[0], parts[1]
+    day = parts[2] if len(parts) > 2 else 1
+    label = f"{MONTH_NAMES[month - 1]} {year}"
+    return label, datetime.date(year, month, day) > datetime.date.today()
+
+
+def talk_date_label(value):
+    label, forthcoming = talk_date(value)
+    if forthcoming:
+        return f"{label} (forthcoming)"
+    return label
+
+
+def venue_place(venue):
+    """Venue name and location, e.g. 'Nordic Epidemiology Conference, Copenhagen, DK'."""
+    name = venue.get("host") or venue.get("event")
+    return f'{name}, {venue["location"]}' if venue.get("location") else name
+
+
+def venue_sort_key(venue):
+    return str(venue.get("date") or "0000")
+
+
 def invited_venue_text(venue):
-    bits = [venue["host"]]
-    if venue.get("date"):
-        bits.append(str(venue["date"]))
-    if venue.get("status"):
-        bits.append(venue["status"])
-    return ", ".join(bits)
+    """One-line text for the CV, e.g. 'Aarhus University, Aarhus, DK. December 2026 (forthcoming).'"""
+    date = talk_date_label(venue.get("date"))
+    return f"{venue_place(venue)}. {date}." if date else f"{venue_place(venue)}."
+
+
+def conference_venue_text(venue):
+    return f"{venue_place(venue)}. {talk_date_label(venue.get('date'))}. Oral presentation."
+
+
+def short_authors(authors, max_names=6, keep=3):
+    names = [a.strip() for a in authors.split(",")]
+    if len(names) > max_names:
+        return ", ".join(names[:keep]) + ", et al."
+    return ", ".join(names)
+
+
+def talk_venues_html(venues):
+    rows = "".join(
+        f'<li class="cv-row"><span>{html.escape(venue_place(v))}</span>'
+        f'<span class="cv-right">{html.escape(talk_date_label(v.get("date")))}</span></li>'
+        for v in sorted(venues, key=venue_sort_key, reverse=True))
+    return f'<ul class="talk-venues">{rows}</ul>'
 
 
 def talks_html(cv):
     out = []
     if cv.get("invited_talks"):
-        out.append('<h2>Invited seminars</h2>')
+        out.append('<h2>Invited talks</h2>')
         for talk in cv["invited_talks"]:
-            venues = "".join(f"<li>{html.escape(invited_venue_text(v))}</li>" for v in talk["venues"])
             out.append(f'<div class="talk"><div class="talk-title">{html.escape(talk["title"])}</div>'
-                       f'<ul class="talk-venues">{venues}</ul></div>')
+                       f'{talk_venues_html(talk["venues"])}</div>')
     out.append('<h2>Conference presentations</h2>')
     for pres in cv["conference_presentations"]:
-        venues = "".join(f"<li>{html.escape(v)}</li>" for v in pres["venues"])
-        authors = html.escape(pres["authors"]).replace("Johnson EK", "<strong>Johnson EK</strong>")
+        authors = html.escape(short_authors(pres["authors"])).replace("Johnson EK", "<strong>Johnson EK</strong>")
         out.append(f'<div class="talk"><div class="talk-title">{html.escape(pres["title"].rstrip("."))}</div>'
                    f'<div class="talk-authors">{authors}</div>'
-                   f'<ul class="talk-venues">{venues}</ul></div>')
+                   f'{talk_venues_html(pres["venues"])}</div>')
     out.append('<h2>Teaching</h2>')
     for inst in cv["teaching_experience"]:
         out.append(cv_entry_html(inst["institution"], inst["location"],
                                  [(r["title"], r["date"], []) for r in inst["roles"]]))
     return "\n".join(out)
 
-
-# ---------------------------------------------------------------------------
-# CV, HTML version (cv/index.qmd)
-# ---------------------------------------------------------------------------
 
 def cv_entry_html(name, where, positions):
     """positions: list of (title, dates, [detail lines])."""
@@ -790,9 +834,9 @@ def generate_cv_html(cv, pub_groups):
             talks.append(f'<div class="cv-entry"><div class="cv-talk">{html.escape(talk["title"])}</div><ul>{venues}</ul></div>')
     talks.append("<h3>Conference presentations</h3>")
     for pres in cv["conference_presentations"]:
-        venues = "".join(f"<li>{html.escape(v)}</li>" for v in pres["venues"])
+        venues = "".join(f"<li>{html.escape(conference_venue_text(v))}</li>" for v in pres["venues"])
         talks.append(f'<div class="cv-entry"><div class="cv-talk">{html.escape(pres["authors"])}. '
-                     f'<em>{html.escape(pres["title"])}</em></div><ul>{venues}</ul></div>')
+                     f'<em>{html.escape(pres["title"])}.</em></div><ul>{venues}</ul></div>')
     out.append(section("Presentations", "".join(talks)))
 
     out.append(section("Teaching", "".join(
@@ -977,8 +1021,8 @@ def generate_cv_pdf(cv, pub_groups, output_path=None):
             lines += [f"- {invited_venue_text(v)}" for v in talk["venues"]] + [""]
     lines += ["## Conference presentations", ""]
     for pres in cv["conference_presentations"]:
-        lines += [f'{pres["authors"]}. *{pres["title"]}*', ""]
-        lines += [f"- {v}" for v in pres["venues"]] + [""]
+        lines += [f'{pres["authors"]}. *{pres["title"]}.*', ""]
+        lines += [f"- {conference_venue_text(v)}" for v in pres["venues"]] + [""]
 
     lines += ["# Teaching", ""]
     for inst in cv["teaching_experience"]:

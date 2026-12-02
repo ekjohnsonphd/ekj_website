@@ -32,7 +32,7 @@ website:
         href: research.qmd
       - text: Publications
         href: publications.qmd
-      - text: Talks and teaching
+      - text: Presentations and teaching
         href: talks.qmd
       - text: CV
         href: cv/index.qmd

@@ -17,9 +17,9 @@
 :root {
   --ink: #1c211e;
   --muted: #5d665f;
-  --rule: #dcdfd6;
-  --paper: #fbfaf6;
-  --wash: #f0f1ea;
+  --rule: #dde1de;
+  --paper: #ffffff;
+  --wash: #f3f5f3;
   --accent: #1b4332;
   --accent-soft: #2d6a4f;
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
@@ -230,7 +230,8 @@ h2 + .talk { border-top: 0; padding-top: 0.25rem; }
 .talk-authors { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin-top: 0.2rem; }
 .talk-authors strong { color: var(--ink); font-weight: 600; }
 .talk-venues { list-style: none; padding: 0; margin: 0.4rem 0 0; font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
-.talk-venues li { padding: 0.1rem 0; }
+.talk-venues li { padding: 0.1rem 0; max-width: none; }
+.talk-venues .cv-right { font-size: inherit; }
 
 /* ---------- CV (also used for teaching entries) ---------- */
 
