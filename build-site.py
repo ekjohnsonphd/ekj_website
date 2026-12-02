@@ -828,7 +828,7 @@ def generate_cv_html(cv, pub_groups):
 
     talks = []
     if cv.get("invited_talks"):
-        talks.append("<h3>Invited seminars</h3>")
+        talks.append("<h3>Invited talks</h3>")
         for talk in cv["invited_talks"]:
             venues = "".join(f"<li>{html.escape(invited_venue_text(v))}</li>" for v in talk["venues"])
             talks.append(f'<div class="cv-entry"><div class="cv-talk">{html.escape(talk["title"])}</div><ul>{venues}</ul></div>')
@@ -1015,7 +1015,7 @@ def generate_cv_pdf(cv, pub_groups, output_path=None):
 
     lines += ["# Presentations", ""]
     if cv.get("invited_talks"):
-        lines += ["## Invited seminars", ""]
+        lines += ["## Invited talks", ""]
         for talk in cv["invited_talks"]:
             lines += [talk["title"], ""]
             lines += [f"- {invited_venue_text(v)}" for v in talk["venues"]] + [""]

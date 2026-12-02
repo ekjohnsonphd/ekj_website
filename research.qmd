@@ -62,7 +62,7 @@ I am interested in how our built digital environment acts on mental health. This
 
 ## AI in quantitative research {#ai-research}
 
-I use AI tools throughout my research workflow, and I teach other researchers how to do the same. My approach emphasises oversight: the researcher should be able to see what the tool is doing, decide which changes to accept, and audit what it has done afterwards. I have given an invited seminar on this topic at Aarhus University, and a second is upcoming at Yale University.
+I use AI tools throughout my research workflow, and I teach other researchers how to do the same. My approach emphasises oversight: the researcher should be able to see what the tool is doing, decide which changes to accept, and audit what it has done afterwards. Invited talks on this topic include Aarhus University (September 2026) and the Yale School of Public Health (December 2026).
 
 {{< include _generated/area-ai-research.md >}}
 

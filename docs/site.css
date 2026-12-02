@@ -222,7 +222,7 @@ h2.pub-section { margin-top: 3rem; }
 #quarto-content .pub-list, #quarto-content .talk-venues, #quarto-content .cv-entry ul, #quarto-content .cv-pubs { max-width: none; }
 #quarto-content .cv-pubs, #quarto-content .cv-content > ul { max-width: 46rem; }
 
-/* ---------- Talks and teaching ---------- */
+/* ---------- Presentations and teaching ---------- */
 
 .talk { padding: 0.9rem 0; border-top: 1px solid var(--rule); max-width: 46rem; }
 h2 + .talk { border-top: 0; padding-top: 0.25rem; }

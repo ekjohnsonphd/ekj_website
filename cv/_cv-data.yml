@@ -108,7 +108,7 @@ invited_talks:
         date: "2026-12-03"
       - host: "Aarhus University"
         location: "Aarhus, DK"
-        date: ""
+        date: "2026-09"
 
 conference_presentations:
   - authors: "Johnson EK, Parikh H, Ettman C, Ge G, Sopina L, Chang AY"

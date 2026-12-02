@@ -25,7 +25,7 @@ _quarto.yml              # Site config (pre-render runs build-site.py)
 build-site.py            # Generator
 index.qmd                # Home page
 research.qmd             # Research page
-talks.qmd                # Talks and teaching (content generated from cv/_cv-data.yml)
+talks.qmd                # Presentations and teaching (content generated from cv/_cv-data.yml)
 publications.qmd         # Auto-generated, do not edit
 site.css, theme.scss     # Styles
 
