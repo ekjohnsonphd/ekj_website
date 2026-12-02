@@ -1,0 +1,15 @@
+/* B: dark-grey intro block, light-grey page, white cards. */
+:root { --ink: #262b33; --muted: #5d6672; --rule: #dfe3e8; --paper: #f3f5f7; --wash: #ffffff;
+  --accent: #2f6690; --accent-soft: #1d4566; --bar: #2b3038; --hero-bg: #2b3038; }
+body { background: var(--paper); }
+.navbar { border-bottom: 0 !important; }
+.navbar-brand, .navbar-title, .navbar .nav-link { color: #e9edf1 !important; }
+.navbar .nav-link.active { border-bottom-color: #9cc5e6; color: #9cc5e6 !important; }
+.hero, .hero h1, .hero .lead, .hero-text > p { color: #eef1f4; }
+.hero-role, .hero-role a { color: #aeb7c2; }
+.hero a, .hero-links a { color: #9cc5e6; }
+h2 { border-top: 0; padding-top: 0; }
+.area-list { border: 0; display: grid; gap: 0.75rem; }
+.area-row, .area-row:first-child { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 1.2rem 1.4rem; }
+.area-row:hover { border-color: #9cc5e6; }
+.pub-filter.is-active { background: var(--ink); border-color: var(--ink); }

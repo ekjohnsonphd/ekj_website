@@ -1,0 +1,11 @@
+/* A: white page, pale-blue intro band, charcoal footer. */
+:root { --ink: #22272e; --muted: #5b6470; --rule: #e1e5ea; --paper: #ffffff; --wash: #eef3f8;
+  --accent: #2f6690; --accent-soft: #1d4566; --bar: #ffffff; --hero-bg: #e6eff7; }
+body { background: #fff; }
+h2 { border-top: 0; padding-top: 0; }
+h2::before { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--accent); margin-bottom: 0.9rem; }
+.area-row { padding-left: 0.75rem; padding-right: 0.75rem; margin: 0 -0.75rem; border-radius: 4px; }
+.area-row:hover { background: var(--wash); }
+.nav-footer { max-width: none; background: #22272e; color: #c3cad3; border-top: 0; padding: 2rem calc((100vw - 62rem) / 2 + 1.5rem); }
+.nav-footer .nav-link { color: #c3cad3; }
+.pub-filter.is-active { background: var(--accent); border-color: var(--accent); }

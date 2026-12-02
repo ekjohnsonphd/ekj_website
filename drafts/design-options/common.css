@@ -1,0 +1,11 @@
+/* Shared by all three options: light top bar, full-bleed helper. */
+body { overflow-x: clip; }
+.navbar { background: var(--bar) !important; border-bottom: 1px solid var(--rule) !important; }
+.navbar-brand, .navbar-title { color: var(--ink) !important; }
+.navbar .nav-link { color: var(--ink) !important; }
+.navbar .nav-link:hover { border-bottom-color: var(--ink); }
+.navbar .nav-link.active { border-bottom: 2px solid var(--accent); color: var(--accent) !important; }
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; top: -3.5rem; bottom: -3rem;
+  left: 50%; width: 100vw; transform: translateX(-50%); background: var(--hero-bg); }
+.hero-links { margin-bottom: 0; }
