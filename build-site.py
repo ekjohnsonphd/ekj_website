@@ -740,9 +740,10 @@ def talks_html(cv):
                    f'<div class="talk-authors">{authors}</div>'
                    f'{talk_venues_html(pres["venues"])}</div>')
     out.append('<h2>Teaching</h2>')
-    for inst in cv["teaching_experience"]:
-        out.append(cv_entry_html(inst["institution"], inst["location"],
-                                 [(r["title"], r["date"], []) for r in inst["roles"]]))
+    for t in cv["teaching_experience"]:
+        out.append(f'<div class="talk"><div class="cv-row"><span class="talk-title">{html.escape(t["title"])}</span>'
+                   f'<span class="cv-right">{html.escape(str(t["years"]))}</span></div>'
+                   f'<div class="talk-authors">{html.escape(t["students"])}</div></div>')
     return "\n".join(out)
 
 
@@ -840,8 +841,8 @@ def generate_cv_html(cv, pub_groups):
     out.append(section("Presentations", "".join(talks)))
 
     out.append(section("Teaching", "".join(
-        cv_entry_html(i["institution"], i["location"], [(r["title"], r["date"], []) for r in i["roles"]])
-        for i in cv["teaching_experience"])))
+        cv_entry_html(t["title"], str(t["years"]), [(t["students"], "", [])])
+        for t in cv["teaching_experience"])))
 
     out.append(section("Other professional experience", "".join(
         cv_entry_html(o["organization"], o["location"],
@@ -1025,9 +1026,8 @@ def generate_cv_pdf(cv, pub_groups, output_path=None):
         lines += [f"- {conference_venue_text(v)}" for v in pres["venues"]] + [""]
 
     lines += ["# Teaching", ""]
-    for inst in cv["teaching_experience"]:
-        lines += typst_entry(inst["institution"], inst["location"],
-                             [(r["title"], r["date"], []) for r in inst["roles"]])
+    for t in cv["teaching_experience"]:
+        lines += typst_entry(t["title"], str(t["years"]), [(t["students"], "", [])])
 
     lines += ["# Other Professional Experience", ""]
     for org in cv["other_experience"]:

@@ -144,17 +144,17 @@ conference_presentations:
         location: "Austin, US"
         date: "2022-06"
 
+# Teaching: course or activity, student programme, years.
 teaching_experience:
-  - institution: "University of Southern Denmark"
-    location: "Odense and Esbjerg, DK"
-    roles:
-      - title: "Introduction to Health Data (Introduktion til Sundhedsdata), MSc Health Economics course"
-        date: "Fall 2026"
-      - title: "Lecturer, examiner, and course administrator, Global Health Policy graduate course"
-        date: "Spring 2024"
-      - title: "MSc thesis supervision, MSc Data Science, 4 students"
-        date: "Spring 2024, 2025"
-
+  - title: "Introduction to Health Data (Introduktion til Sundhedsdata)"
+    students: "MSc Health Economics"
+    years: "2026"
+  - title: "Global Health Policy"
+    students: "Master of Public Health"
+    years: "2024"
+  - title: "MSc thesis supervision"
+    students: "MSc Data Science"
+    years: "2024, 2025"
 
 other_experience:
   - organization: "Epic Systems Corporation"
