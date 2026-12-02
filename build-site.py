@@ -908,10 +908,10 @@ def typst_preamble(cv, doc_label):
     contact += [f'#link("{url}")[{label}]' for label, url in cv_contact_links(cv) if url]
     return [
         "```{=typst}",
-        '#let ink = rgb("#1c211e")',
-        '#let muted = rgb("#5d665f")',
-        '#let accent = rgb("#1B4332")',
-        '#let rule = rgb("#c9d1c9")',
+        '#let ink = rgb("#000000")',
+        '#let muted = rgb("#555555")',
+        '#let accent = rgb("#000000")',
+        '#let rule = rgb("#bbbbbb")',
         '#let sans = "Source Sans 3"',
         "",
         "#set page(numbering: \"1\", footer: context {",
