@@ -725,7 +725,7 @@ window.EX.icon = (n) => ({"circle-dashed": "<svg class=\"lucide lucide-circle-da
         <p class="lede">Practical guidance on deliberate use</p>
         <p class="byline">Emily Johnson, PhD<br><span class="muted">Assistant Professor, Danish Centre for Health Economics, University of Southern Denmark</span><br><a href="mailto:ejohnson@health.sdu.dk">ejohnson@health.sdu.dk</a></p>
         <p class="muted small-line">Public Health Data Science and Data Equity, Yale School of Public Health · 3 December 2026</p>
-        <p class="share-url"><a href="https://ekjohnson.com/yale-ai/">ekjohnson.com/yale-ai</a></p>
+        <p class="share-url"><a href="https://ekjohnson.com/talks/2026-12-agentic-ai-research/">ekjohnson.com/talks/2026-12-agentic-ai-research</a></p>
       </div>`)),
 
     S("focus", "Focus of today's discussion", 0.015, (el) => EX.html(el, `
@@ -943,7 +943,7 @@ window.EX.icon = (n) => ({"circle-dashed": "<svg class=\"lucide lucide-circle-da
   body.dk .wave img { filter: invert(1); }
   .futures { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2em; align-items: center; }
   .futures .fork { margin-top: 0; }
-  .share-url { margin-top: 1.6em; font: 500 1.1em var(--mono); }
+  .share-url { margin-top: 1.6em; font: 500 .85em var(--mono); white-space: nowrap; }
   .pwalk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: .4em 1.6em; width: 100%; max-width: 92em; }
   .pwalk-head { grid-column: 1 / -1; }
   .pshot { position: relative; margin: 0; align-self: start; justify-self: start; line-height: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); }
@@ -1025,6 +1025,7 @@ window.EX.icon = (n) => ({"circle-dashed": "<svg class=\"lucide lucide-circle-da
   @media (max-width: 860px) {
     .stat-row, .row2, .ex-split, .ref-split { grid-template-columns: 1fr; gap: 1em; }
     .focus-split, .futures, .pwalk { grid-template-columns: 1fr; }
+    .share-url { white-space: normal; overflow-wrap: anywhere; }
     #dumb { display: none; } .chart-list { display: block; padding-left: 1.1em; }
     .b3 .k { position: static; display: block; transform: none; margin-top: 2.6em; }
     .overlap { flex-direction: column; } .overlap img { max-width: 100%; margin: 0 0 1em; } .overlap img:last-child { margin: 0; }

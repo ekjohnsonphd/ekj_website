@@ -11,7 +11,7 @@ project:
   resources:
     - CNAME
     - .nojekyll
-    - "yale-ai/index.html"
+    - "talks/2026-12-agentic-ai-research/index.html"
 
 # Meta
 description-meta: "Emily K. Johnson Professional Website"
