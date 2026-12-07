@@ -13,10 +13,10 @@ body-classes: home
 [Assistant Professor, [Danish Centre for Health Economics](https://www.sdu.dk/en/dache)<br>Visiting Fellow, [Danish Institute for Advanced Study](https://www.sdu.dk/en/dias)<br>University of Southern Denmark]{.hero-role}
 
 ::: {.lead}
-I study how we measure population health, and I work to improve what large administrative datasets can tell us about health outcomes and their consequences.
+My research uses large administrative datasets to measure population health. I am interested in the causes and consequences of poor health, and the way that our economic, social and digital environment are both a determinant and a consequence of physical and mental wellbeing.
 :::
 
-People are living longer but spending more of that time in poor health, societies are ageing while fertility declines, and multimorbidity makes disease burden hard to quantify. Much of my work asks what poor health costs individuals and societies in this setting, both in healthcare spending and in the long-term economic and social consequences of disease.
+Societies today face many population-level challenges: population aging, increasingly complex and multimorbid disease burden, mental health epidemics and declining fertility. At the same time, our environment is changing: AI and digital media affect health, as does the economic context that we live in. Much of my work asks what poor health costs individuals and societies in this setting, both in healthcare spending and in the long-term economic and social consequences of disease.
 
 ::: {.hero-links}
 [Email](mailto:ejohnson@health.sdu.dk)
