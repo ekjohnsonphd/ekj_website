@@ -12,6 +12,7 @@ project:
     - CNAME
     - .nojekyll
     - "_assets/fonts/*.woff2"
+    - "talks/2026-12-agentic-ai-research/index.html"
 
 description-meta: "Emily K. Johnson, Assistant Professor at the Danish Centre for Health Economics, University of Southern Denmark. Population health measurement and health economics."
 author-meta: "Emily K. Johnson"
