@@ -76,7 +76,7 @@ cv/cv-pdf.qmd
 
 # WIP dashboard + private submission data (not for public repo)
 dashboard.qmd
-data/
+/data/
 docs/dashboard.html
 docs/data/
 docs/site_libs/quarto-ojs/

@@ -1,0 +1,119 @@
+# Research areas, publication tags, and publication records that do not live in Zotero.
+#
+# Read by build-site.py. This file exists because Zotero exports overwrite
+# references.bib and drop anything that is not a Zotero item (works in
+# progress, blog posts) and any hand-added keywords. Everything here survives
+# an export.
+
+# ---------------------------------------------------------------------------
+# Research areas. Order here is the order on the site.
+#   id:      used in URLs (research.html#id) and as the publication filter
+#   title:   short label
+#   summary: one or two sentences shown on the home page
+#   note:    optional line shown when an area has no publications yet
+#   pubs:    citation keys from references.bib (or from the lists below).
+#            A paper can appear under more than one area.
+# ---------------------------------------------------------------------------
+areas:
+  - id: costs
+    title: "The costs of poor health"
+    summary: >
+      What disease costs individuals and societies: the healthcare spending
+      needed to treat it, and the long-term consequences for income,
+      employment and family life.
+    pubs:
+      - johnson2026LastingIncome
+      - johnson2025BreastCancer
+      - dieleman2025TrackingUS
+      - lescinsky2025ExploringStateLevel
+      - johnson2022VariedHealth
+      - johnson2022StandardizingState
+      - johnson2026ParentFormation
+
+  - id: measurement
+    title: "Population health measurement"
+    summary: >
+      Estimating disease burden and mortality from hospital records, claims
+      and registers, and describing who dies prematurely.
+    pubs:
+      - aagaard2025ComparingPredictive
+      - norheim2024HalvingPremature
+      - mokdad2024BurdenDiseases
+      - naghavi2024GlobalBurden
+      - paget2023GlobalNational
+      - roberts2022GlobalMortality
+      - johnson2021HospitalUtilization
+      - li2021NationalBurden
+      - dieleman2025TrackingUS
+      - johnson2026EarlyMortality
+
+  - id: women
+    title: "Fertility and women's health"
+    summary: >
+      How illness shapes family formation, and where sex differences in
+      health metrics reflect inequalities.
+    pubs:
+      - chang2025SexDifferences
+      - chang2025ConfrontingSystematic
+      - johnson2025BreastCancer
+      - johnson2026ParentFormation
+
+  - id: digital
+    title: "Digital environments and mental health"
+    summary: >
+      How the digital media and AI systems that people live with act on
+      population mental health, studied as exposures with the methods of
+      epidemiology.
+    pubs:
+      - parikh2026EpidemiologyArtificial
+
+  - id: ai-research
+    title: "AI in quantitative research"
+    summary: >
+      How to use AI tools in quantitative research while keeping the work
+      auditable and the researcher in control of each analytic decision.
+    note: "Invited talks at Aarhus University and Yale University"
+    pubs: []
+
+# Shown on the home page, in this order.
+selected:
+  - johnson2026LastingIncome
+  - johnson2025BreastCancer
+  - parikh2026EpidemiologyArtificial
+  - chang2025SexDifferences
+  - dieleman2025TrackingUS
+
+# ---------------------------------------------------------------------------
+# Works in progress. Same fields as a BibTeX entry.
+# When one is published, delete it here; the Zotero entry takes over.
+# ---------------------------------------------------------------------------
+in_progress:
+  - key: johnson2026ParentFormation
+    title: "Hospital Diagnosed Disease and Family Formation: Evidence from Danish Register Data"
+    author: "Johnson, Emily K. and Parikh, Harsh and Ettman, Catherine and Ge, Ge and Sopina, Liza and Chang, Angela Y."
+    year: 2026
+    note: "In preparation"
+
+  - key: johnson2026EarlyMortality
+    title: "Who dies early? Predicting and Describing Premature Mortality using Danish Register Data"
+    author: "Johnson, Emily K. and Lindberg, Anne and Marin, Alexander O.K. and Riumano Herl, Carlos and Baravelli, Carl M. and Chang, Angela Y. and Emmanuel, Ezekiel"
+    year: 2026
+    note: "In preparation"
+
+# ---------------------------------------------------------------------------
+# Commentary and other writing.
+#   commentary_keys: entries in references.bib that are commentary, not
+#                    peer-reviewed articles
+#   commentary:      items that are not in Zotero at all
+# ---------------------------------------------------------------------------
+commentary_keys:
+  chang2025ConfrontingSystematic: "Commentary"
+
+commentary:
+  - key: johnson2022StandardizingState
+    title: "Standardizing State Health Spending"
+    author: "Johnson, Emily K. and Dieleman, Joseph L."
+    year: 2022
+    journal: "Health Affairs Forefront"
+    url: "https://www.healthaffairs.org/content/forefront/standardizing-state-health-spending"
+    kind: "Blog post"
